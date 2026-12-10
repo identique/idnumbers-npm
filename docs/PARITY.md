@@ -34,7 +34,9 @@ existing worktree is untouched:
 (
   set -eu
   python_sha=1ab0237943a88d1f9e7e8643f08188d183f416bf
-  python_dir="$(mktemp -d)/idnumbers-python"
+  scratch_dir="$(mktemp -d)"
+  trap 'rm -rf -- "$scratch_dir"' EXIT
+  python_dir="$scratch_dir/idnumbers-python"
   git clone --no-checkout https://github.com/identique/idnumbers.git "$python_dir"
   git -C "$python_dir" checkout --detach "$python_sha"
 
