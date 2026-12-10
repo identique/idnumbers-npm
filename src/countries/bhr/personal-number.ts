@@ -54,6 +54,10 @@ export class PersonalNumber {
   }
 
   public static parse(idNumber: string): ParseResult | null {
+    // RegExp.exec coerces non-string inputs, including numbers and arrays.
+    if (typeof idNumber !== 'string') {
+      return null;
+    }
     const match = PersonalNumber.METADATA.regexp.exec(idNumber);
     if (!match) {
       return null;
