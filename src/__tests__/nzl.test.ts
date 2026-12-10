@@ -13,7 +13,7 @@
  */
 
 import { validateNationalId, getCountryIdFormat } from '../index';
-import { DriverLicense, NationalID } from '../countries/nzl';
+import { country, DriverLicense, NationalID } from '../countries/nzl';
 
 describe('New Zealand (NZL) - Driver License', () => {
   describe('DriverLicense - standard format (2 letters + 6 digits)', () => {
@@ -109,10 +109,20 @@ describe('New Zealand (NZL) - Driver License', () => {
     });
   });
 
-  describe('NationalID (secondary) - minimal coverage', () => {
-    test.each(['AB123456', 'XY987654'])('should accept strict 2-word-char + 6-digit %s', id => {
-      expect(NationalID.validate(id)).toBe(true);
-    });
+  describe('NationalID (secondary)', () => {
+    test.each(['AB123456', 'xy987654', 'aB123456'])(
+      'should accept two ASCII letters followed by six digits (%s)',
+      id => {
+        expect(NationalID.validate(id)).toBe(true);
+      }
+    );
+
+    test.each(['_A123456', 'A_123456', '1A123456', 'A1123456', '12345678', 'ÉA123456'])(
+      'should reject a prefix that is not two ASCII letters (%s), issue #334',
+      id => {
+        expect(NationalID.validate(id)).toBe(false);
+      }
+    );
 
     test('should reject 7-char ID (strict requires 8 chars)', () => {
       expect(NationalID.validate('AAA1234')).toBe(false);
@@ -150,6 +160,10 @@ describe('New Zealand (NZL) - Driver License', () => {
   });
 
   describe('Registry integration', () => {
+    test('registers DriverLicense rather than the secondary NationalID', () => {
+      expect(country.validator.METADATA).toBe(DriverLicense.METADATA);
+    });
+
     test('validateNationalId with NZL code accepts valid id', () => {
       const result = validateNationalId('NZL', 'AB123456');
       expect(result.isValid).toBe(true);

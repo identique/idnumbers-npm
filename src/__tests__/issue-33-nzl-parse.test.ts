@@ -3,17 +3,9 @@
  *
  * Scope: test coverage only. No production code changes.
  *
- * Divergence from Python source of truth:
- *   - Python: `NationalID = alias_of(DriverLicenseNumber)` with regex
- *     `/^\w{2}\d{6}$/` (8 chars). See idnumbers/nationalid/nzl/driver_license.py
- *     and idnumbers/nationalid/NZL.py.
- *   - Node: `NationalID` and `DriverLicense` are two distinct classes with
- *     diverged regexps. `NZL` is registered to `DriverLicense` (registerAll.ts),
- *     while `NationalID` is only a direct country-module export.
- *
- * These tests exercise the current Node branches; they do NOT assert that any
- * given vector is the "canonical" NZL format. Parity reconciliation with the
- * Python library is out of scope for this issue.
+ * Python aliases `NationalID` to `DriverLicenseNumber`, which requires two
+ * ASCII letters followed by six digits. Node's secondary `NationalID` uses
+ * that format, while the registered `DriverLicense` remains more permissive.
  *
  * Overlap with `nzl.test.ts` (issue #31) is intentionally minimized: this file
  * focuses on parse-not-implemented semantics, whitespace/length edge cases,
@@ -29,7 +21,7 @@ const LONG_STRING = 'A'.repeat(1000);
 
 describe('NZL NationalID — metadata details', () => {
   test('METADATA exposes regexp, deprecated, aliasOf, and names', () => {
-    expect(NationalID.METADATA.regexp.source).toBe('^\\w{2}\\d{6}$');
+    expect(NationalID.METADATA.regexp.source).toBe('^[A-Za-z]{2}[0-9]{6}$');
     expect(NationalID.METADATA.deprecated).toBe(false);
     expect(NationalID.METADATA.aliasOf).toBeNull();
     expect(NationalID.METADATA.names).toContain('Driver License Number');

@@ -16,7 +16,7 @@ const BLACK_TRAILING_NUMBER = [
 
 /**
  * New Zealand Driver License Number
- * Format: XX######  (2 word characters + 6 digits, 8 characters total)
+ * Format: LL###### (two ASCII letters followed by six digits)
  * https://en.wikipedia.org/wiki/National_identification_number#New_Zealand
  */
 export class NationalID implements IdNumberClass {
@@ -26,7 +26,7 @@ export class NationalID implements IdNumberClass {
     maxLength: 8,
     parsable: false,
     checksum: false,
-    regexp: /^\w{2}\d{6}$/,
+    regexp: /^[A-Za-z]{2}[0-9]{6}$/,
     aliasOf: null,
     names: ['Driver License Number', 'DL'],
     links: ['https://en.wikipedia.org/wiki/National_identification_number#New_Zealand'],
