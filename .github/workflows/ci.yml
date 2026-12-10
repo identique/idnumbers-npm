@@ -264,6 +264,9 @@ jobs:
   parity:
     name: Python Parity
     runs-on: ubuntu-latest
+    env:
+      # Python 1.24.0 release commit (see docs/PARITY.md).
+      PYTHON_IDNUMBERS_SHA: 1ab0237943a88d1f9e7e8643f08188d183f416bf
 
     steps:
       - name: Checkout code
@@ -273,8 +276,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: identique/idnumbers
-          # Pinned to a commit of the Python library's main branch (see docs/PARITY.md).
-          ref: 28d33f3db83f6dcb657100d0ed19fa7c9e1bd90c
+          ref: ${{ env.PYTHON_IDNUMBERS_SHA }}
           path: idnumbers-python
           persist-credentials: false
 
@@ -292,13 +294,28 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build project
-        run: npm run build
+      - name: Verify exact clean Python release checkout
+        working-directory: idnumbers-python
+        run: |
+          python_head="$(git rev-parse HEAD)"
+          test "$python_head" = "$PYTHON_IDNUMBERS_SHA"
+          python_status="$(git status --porcelain=v1 --untracked-files=all --ignored)"
+          test -z "$python_status"
 
       - name: Compare validity with the Python library
         run: npm run parity
         env:
           IDNUMBERS_PYTHON_PATH: idnumbers-python
+          PYTHONDONTWRITEBYTECODE: '1'
+
+      - name: Confirm Python release checkout is unchanged
+        if: always()
+        working-directory: idnumbers-python
+        run: |
+          python_head="$(git rev-parse HEAD)"
+          test "$python_head" = "$PYTHON_IDNUMBERS_SHA"
+          python_status="$(git status --porcelain=v1 --untracked-files=all --ignored)"
+          test -z "$python_status"
 
   # Informational: prints a throughput table to the job summary and never fails on numbers
   # (runners are too noisy to gate on). It is not in the CI Summary needs.
