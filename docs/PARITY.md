@@ -88,8 +88,8 @@ always lists every failure.
 The libraries accept different surface formats. TypeScript takes compact forms, lowercase input and
 extra separators for many countries ([INPUT_FORMATS.md](INPUT_FORMATS.md)), where Python requires
 one exact layout: CHE `756.1234.5678.97`, CHL `11.111.111-1`, SWE `811218-9876`.
-Both the former pin and released Python accept compact NLD `123456782` alongside fully dotted `1234.56.782`, but
-rejects partial-dot layouts; Node's existing partial-dot acceptance is unchanged.
+Both the former pin and released Python accept compact NLD `123456782` and fully dotted `1234.56.782`.
+Both reject partial-dot layouts; Node's existing partial-dot acceptance is unchanged.
 So for each vector the harness asks Python about the input as written (`raw`) and about a few
 renderings of it (`any form`):
 
