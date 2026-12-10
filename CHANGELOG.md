@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Refresh compatible development-toolchain dependencies and remove Husky's deprecated hook bootstrap while preserving lint-staged, build and full-test checks. Audit findings decrease from 23 to 14 affected package entries (runtime dependencies remain zero); unresolved minimatch and deepmerge advisories remain tracked in [the audit report](docs/TOOLCHAIN_AUDIT_341.md). Partial remediation, not a release-readiness waiver ([#341](https://github.com/identique/idnumbers-npm/issues/341)).
+- CI's primary-validity parity check is pinned to released Python 1.24.0 (`1ab0237943a88d1f9e7e8643f08188d183f416bf`), with clean-checkout guards and bytecode writes disabled. The shared corpus retains every previous seed and adds 105 regression seeds (1,557 additional expanded vectors) for CAN, FIN, ISL, LVA, IDN, FRA and NLD. Temporary old-pin allowances for CAN/FIN/ISL/LVA are removed; unresolved policy allowances are preserved. This tooling refresh does not claim parse, metadata, standalone-checksum or secondary-API parity ([#340](https://github.com/identique/idnumbers-npm/issues/340); [docs/PARITY.md](docs/PARITY.md)).
 
 ### Fixed
 
