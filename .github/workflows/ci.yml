@@ -265,8 +265,8 @@ jobs:
     name: Python Parity
     runs-on: ubuntu-latest
     env:
-      # Python 1.24.0 release commit (see docs/PARITY.md).
-      PYTHON_IDNUMBERS_SHA: 1ab0237943a88d1f9e7e8643f08188d183f416bf
+      # Python 1.25.0 release commit (see docs/PARITY.md).
+      PYTHON_IDNUMBERS_SHA: d5aa4cfdbedeb9fb1e4996176ccccd45be052c29
 
     steps:
       - name: Checkout code

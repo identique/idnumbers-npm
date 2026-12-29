@@ -13,8 +13,8 @@ valid, so a validation change here can't silently drift from Python
   ([#339](https://github.com/identique/idnumbers-npm/issues/339)), FRA gender/department work
   ([#268](https://github.com/identique/idnumbers-npm/issues/268)) and the secondary/API proposal
   ([#289](https://github.com/identique/idnumbers-npm/issues/289)) remain separate scopes.
-- **Against released Python 1.24.0.** CI checks out the exact release commit
-  `1ab0237943a88d1f9e7e8643f08188d183f416bf` into `idnumbers-python/`, so a change upstream can't fail an
+- **Against released Python 1.25.0.** CI checks out the exact release commit
+  `d5aa4cfdbedeb9fb1e4996176ccccd45be052c29` into `idnumbers-python/`, so a change upstream can't fail an
   unrelated run. Moving the pin means refreshing the allowlist in the same change. CI checks the
   SHA and tracked/untracked/ignored cleanliness before and after comparison, and disables Python
   bytecode writes with `PYTHONDONTWRITEBYTECODE=1`.
@@ -33,7 +33,7 @@ existing worktree is untouched:
 ```bash
 (
   set -eu
-  python_sha=1ab0237943a88d1f9e7e8643f08188d183f416bf
+  python_sha=d5aa4cfdbedeb9fb1e4996176ccccd45be052c29
   scratch_dir="$(mktemp -d)"
   trap 'rm -rf -- "$scratch_dir"' EXIT
   python_dir="$scratch_dir/idnumbers-python"
